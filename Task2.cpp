@@ -1,9 +1,9 @@
 #include <iostream>
 #include <vector>
 using namespace std;
-long long calls2 = 0;
+long long calls = 0;
 long long maxPart(const vector<long long>& a, int left, int right) {
-    calls2++;
+    calls++;
     if (left == right) return a[left];          
     int mid = left + (right - left) / 2;
     long long lm = maxPart(a, left, mid);
@@ -20,6 +20,6 @@ int main() {
         if (!(cin >> a[i])) { cout << "Not enough numbers\n"; return 0; }
     }
     cout << maxPart(a, 0, n - 1) << "\n";
-    cout << "calls: " << calls2 << "\n";
+    cout << "calls: " << calls << "\n";
     return 0;
 }
